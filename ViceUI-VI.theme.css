@@ -1,0 +1,465 @@
+/**
+ * @name ViceUI-VI
+ * @author k1ng
+ * @version 1.0.0
+ * @description Blend of the GTA VI menu with the Vice City theme: dark purple background, white text, hot pink for selected items, sharp corners, and uppercase in titles and categories.
+ * @website https://github.com/k1ngsp
+ * @source https://github.com/k1ngsp/ViceUI-VI
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap");
+
+/* ==========================================================================
+   1. USER CUSTOMIZATION (Edit these values to customize the theme)
+   ========================================================================== */
+:root {
+    /* Accent & Section Colors */
+    --gta-pink: #ff2e93; /* Main accent color (selected items, borders, highlights) */
+    --gta-pink-hover: #e61f82; /* Darker pink for button hover states */
+    --gta-pink-active: #cc1873; /* Pressed pink state */
+    --gta-section: var(--gta-pink); /* Category headers & member list role titles */
+    /* Background Palette (Dark Mode Required) */
+    --gta-bg-0: #05030a; /* Server rail & window title bar */
+    --gta-bg-1: #100a1c; /* Channel sidebar, member list & settings sidebar */
+    --gta-bg-2: #110b1d; /* Main chat area, modals & profile panels */
+    --gta-bg-3: #1b1230; /* Cards, menus, message box & elevated surfaces */
+    /* Typography */
+    --gta-text: #ffffff; /* Primary text color */
+    --gta-text-muted: #b3abc4; /* Muted text, timestamps & inactive channels */
+    --gta-font-display: "Oswald", "Arial Narrow", sans-serif;
+    --gta-font-code: "JetBrains Mono", Consolas, monospace;
+    /* Geometry */
+    --gta-radius: 2px; /* Global corner radius (set to 0px for razor-sharp corners) */
+    --gta-call-radius: 14px; /* Corner radius for in-call control buttons */
+}
+
+/* ==========================================================================
+   2. DISCORD & VENCORD THEME VARIABLES (Dark Mode Scoped)
+   ========================================================================== */
+.theme-dark,
+.theme-darker,
+.theme-midnight {
+    /* Core Backgrounds */
+    --background-primary: var(--gta-bg-2);
+    --background-secondary: var(--gta-bg-1);
+    --background-secondary-alt: var(--gta-bg-1);
+    --background-tertiary: var(--gta-bg-0);
+    --background-floating: var(--gta-bg-3);
+    --background-accent: var(--gta-bg-3);
+    --channeltextarea-background: var(--gta-bg-3);
+    --deprecated-store-bg: var(--gta-bg-1);
+    /* Modern Discord Surface Tokens */
+    --background-base-lowest: var(--gta-bg-0);
+    --background-base-lower: var(--gta-bg-1);
+    --background-base-low: var(--gta-bg-2);
+    --background-surface-low: var(--gta-bg-2);
+    --background-surface-lower: var(--gta-bg-1);
+    --background-surface-high: var(--gta-bg-2);
+    --background-surface-higher: var(--gta-bg-3);
+    --background-surface-highest: var(--gta-bg-3);
+    --bg-base-primary: var(--gta-bg-2);
+    --bg-base-secondary: var(--gta-bg-1);
+    --bg-base-tertiary: var(--gta-bg-0);
+    --bg-surface-overlay: var(--gta-bg-2);
+    --bg-surface-raised: var(--gta-bg-3);
+    --card-primary-bg: var(--gta-bg-3);
+    --card-secondary-bg: var(--gta-bg-3);
+    --modal-background: var(--gta-bg-2);
+    --modal-footer-background: var(--gta-bg-1);
+    --profile-body-background-color: var(--gta-bg-2);
+    --chat-background-default: var(--gta-bg-2);
+    --bg-overlay-chat: var(--gta-bg-2);
+    --bg-overlay-app-frame: var(--gta-bg-0);
+    /* Interactive Modifiers */
+    --background-modifier-hover: rgba(255, 255, 255, 0.07);
+    --background-modifier-selected: rgba(255, 46, 147, 0.25);
+    --background-modifier-active: rgba(255, 46, 147, 0.32);
+    --background-mod-subtle: rgba(255, 255, 255, 0.05);
+    --background-mod-normal: rgba(255, 255, 255, 0.09);
+    --background-mod-strong: rgba(255, 255, 255, 0.14);
+    /* Text & Icons */
+    --text-normal: var(--gta-text);
+    --text-default: var(--gta-text);
+    --text-muted: var(--gta-text-muted);
+    --text-secondary: var(--gta-text-muted);
+    --header-primary: var(--gta-text);
+    --header-secondary: var(--gta-text-muted);
+    --interactive-normal: var(--gta-text-muted);
+    --interactive-hover: var(--gta-text);
+    --interactive-active: var(--gta-text);
+    --channels-default: var(--gta-text-muted);
+    --text-link: var(--gta-pink);
+    /* Brand Overrides */
+    --brand-500: var(--gta-pink);
+    --brand-560: var(--gta-pink-hover);
+    --brand-600: var(--gta-pink-active);
+    --brand-360: var(--gta-pink);
+    --brand-experiment: var(--gta-pink);
+    --brand-experiment-560: var(--gta-pink-hover);
+    --control-brand-foreground: var(--gta-pink);
+    --control-brand-foreground-new: var(--gta-pink);
+    --font-code: var(--gta-font-code);
+}
+
+/* ==========================================================================
+   3. WINDOW FRAME & GLOBAL LAYOUT
+   ========================================================================== */
+/* Top pink accent bar across the entire app window */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gta-pink);
+    z-index: 99999;
+    pointer-events: none;
+}
+
+/* Uniform server sidebar background */
+nav[class*="guilds_"],
+nav[class*="guilds_"] [class*="scroller_"],
+[class*="wrapper_"][class*="guilds_"] {
+    background-color: var(--gta-bg-0) !important;
+}
+
+/* Sharp corners across UI containers */
+[class*="channelTextArea"],
+[class*="menu_"],
+[class*="popout"],
+[role="menu"],
+[class*="card"],
+[class*="embed"],
+[class*="modal_"],
+[class*="tooltip_"],
+[class*="searchBar_"],
+[class*="wrapper"] img[class*="avatar"] {
+    border-radius: var(--gta-radius) !important;
+}
+
+/* Text selection & custom pink scrollbars */
+::selection {
+    background: var(--gta-pink);
+    color: var(--gta-text);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gta-pink);
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ==========================================================================
+   4. TYPOGRAPHY (GTA VI MENU HEADERS)
+   ========================================================================== */
+/* Uppercase display font on server name and active channel header */
+h1 {
+    font-family: var(--gta-font-display) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em;
+}
+
+/* Keep individual channel and user names in their natural casing */
+[class*="sidebar_"] [class*="name_"],
+[class*="sidebar_"] [class*="channelName"] {
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Channel categories and member list role headers: always uppercase */
+[class*="sidebar_"] [class*="containerDefault"] h2,
+[class*="sidebar_"] [class*="containerDefault"] h2 *,
+[class*="sidebar_"] [class*="categoryHeader"],
+[class*="sidebar_"] [class*="categoryHeader"] *,
+[class*="sidebar_"] [class*="mainContent_"] [class*="name_"],
+[class*="sidebar_"] h3,
+[class*="sidebar_"] h3 *,
+[class*="membersGroup"],
+[class*="membersGroup"] * {
+    font-family: var(--gta-font-display) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    font-size: 11px !important;
+    color: var(--gta-section) !important;
+}
+
+code,
+pre,
+[class*="markup"] code {
+    font-family: var(--gta-font-code) !important;
+    border-radius: var(--gta-radius);
+}
+
+/* ==========================================================================
+   5. SIDEBAR CHANNELS & CHAT AREA
+   ========================================================================== */
+/* Selected channel/item = solid pink with white text */
+[class*="modeSelected"] {
+    background-color: var(--gta-pink) !important;
+    border-radius: var(--gta-radius) !important;
+}
+
+    [class*="modeSelected"],
+    [class*="modeSelected"] * {
+        color: var(--gta-text) !important;
+    }
+
+/* Channel hover = subtle left pink indicator */
+[class*="sidebar_"] [class*="modeDefault"]:hover,
+[class*="sidebar_"] [class*="modeMuted"]:hover {
+    box-shadow: inset 3px 0 0 var(--gta-pink);
+    border-radius: var(--gta-radius) !important;
+}
+
+/* Message input box & search bars */
+[class*="channelTextArea"],
+[class*="searchBar_"] {
+    background-color: var(--gta-bg-3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.15s ease;
+}
+
+    [class*="channelTextArea"]:focus-within,
+    [class*="searchBar_"]:focus-within {
+        border-color: var(--gta-pink);
+    }
+
+/* Mentions */
+[class*="mention"] {
+    color: var(--gta-text) !important;
+    background-color: rgba(255, 46, 147, 0.35) !important;
+    border-radius: var(--gta-radius);
+}
+
+[class*="mentioned"] {
+    background-color: rgba(255, 46, 147, 0.08) !important;
+    box-shadow: inset 3px 0 0 var(--gta-pink);
+}
+
+/* ==========================================================================
+   6. MENUS, POPOUTS, MODALS & BUTTONS
+   ========================================================================== */
+[class*="menu_"],
+[role="menu"],
+[class*="popout"],
+[class*="userPopoutOuter_"],
+[class*="tooltip_"] {
+    background-color: rgba(17, 11, 29, 0.94) !important;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-top: 2px solid var(--gta-pink) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+[role="menuitem"] {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+    [role="menuitem"]:last-child {
+        border-bottom: none;
+    }
+
+    [role="menuitem"]:hover,
+    [role="menuitem"][class*="focused"] {
+        background-color: var(--gta-pink) !important;
+        border-radius: var(--gta-radius);
+    }
+
+        [role="menuitem"]:hover *,
+        [role="menuitem"][class*="focused"] * {
+            color: var(--gta-text) !important;
+        }
+
+/* Modals (image viewer, quick switcher, confirmation dialogs) */
+[class*="modal_"],
+[class*="root_"][role="dialog"] {
+    background-color: var(--gta-bg-2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+    [class*="footer_"][class*="modal_"],
+    [class*="root_"][role="dialog"] [class*="footer_"] {
+        background-color: var(--gta-bg-1) !important;
+    }
+
+/* Primary brand buttons */
+button[class*="colorBrand"],
+button[class*="lookFilled"][class*="colorBrand"] {
+    background-color: var(--gta-pink) !important;
+    color: var(--gta-text) !important;
+    border-radius: var(--gta-radius) !important;
+    letter-spacing: 0.04em;
+    transition: filter 0.15s ease;
+}
+
+    button[class*="colorBrand"]:hover {
+        filter: brightness(1.15);
+    }
+
+/* ==========================================================================
+   7. USER SETTINGS, PROFILE CUSTOMIZATION & VENCORD PANELS
+   ========================================================================== */
+[class*="standardSidebarView_"],
+[class*="standardSidebarView_"] [class*="contentRegion_"],
+[class*="standardSidebarView_"] [class*="contentRegionScroller_"],
+[class*="standardSidebarView_"] [class*="customScroller_"],
+[class*="standardSidebarView_"] [class*="container_"],
+[class*="profileCustomizationSection_"],
+[class*="customizationSection_"],
+[class*="widget_"],
+[class*="bioTextAreaContainer_"] {
+    background-color: var(--gta-bg-2) !important;
+}
+
+    [class*="standardSidebarView_"] [class*="sidebarRegion_"],
+    [class*="standardSidebarView_"] [class*="sidebarRegionScroller_"] {
+        background-color: var(--gta-bg-1) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+    }
+
+    [class*="standardSidebarView_"] [class*="item_"][class*="selected_"] {
+        background-color: var(--gta-pink) !important;
+        color: var(--gta-text) !important;
+        border-radius: var(--gta-radius) !important;
+    }
+
+    /* Cards inside Settings, Profile Widgets, and Vencord Plugins/Themes */
+    [class*="standardSidebarView_"] [class*="accountProfileCard_"],
+    [class*="standardSidebarView_"] [class*="fieldList_"],
+    [class*="standardSidebarView_"] [class*="background_"][class*="container_"],
+    [class*="standardSidebarView_"] [class*="cardPrimary_"],
+    [class*="standardSidebarView_"] [class*="card_"],
+    .vc-settings-card,
+    .vc-settings-quick-actions-card,
+    .vc-addon-card,
+    .vc-plugins-info-card,
+    .vc-special-card,
+    [class*="vc-settings-card"],
+    [class*="vc-settings-quick-actions-card"],
+    [class*="vc-addon-card"],
+    [class*="vc-plugins-info-card"],
+    [class*="vc-special-card"] {
+        background-color: var(--gta-bg-3) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: var(--gta-radius) !important;
+    }
+
+        /* Vencord quick-action buttons */
+        .vc-settings-quick-actions-card button,
+        [class*="vc-settings-quick-actions-card"] button,
+        .vc-addon-card button:not([role="switch"]),
+        [class*="vc-addon-card"] button:not([role="switch"]) {
+            background-color: var(--gta-bg-2) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: var(--gta-radius) !important;
+            color: var(--gta-text) !important;
+        }
+
+            .vc-settings-quick-actions-card button:hover,
+            [class*="vc-settings-quick-actions-card"] button:hover {
+                border-color: var(--gta-pink) !important;
+                background-color: var(--gta-bg-3) !important;
+            }
+
+/* ==========================================================================
+   8. BOTTOM-LEFT USER & VOICE PANEL BUTTONS
+   ========================================================================== */
+[class*="panels_"] [class*="actionButtons"] *,
+[class*="panels_"] [class*="buttons"] *,
+[class*="panels_"] [class*="micButtonParent"] *,
+[class*="panels_"] [class*="connection_"] * {
+    border-radius: var(--gta-radius) !important;
+}
+
+[class*="panels_"] [class*="actionButtons"] button,
+[class*="panels_"] [class*="buttons"] button,
+[class*="panels_"] [class*="micButtonParent"] button,
+[class*="panels_"] [class*="connection_"] button,
+[class*="panels_"] button[class*="button_"],
+[class*="panels_"] button[class*="lookFilled"],
+[class*="panels_"] button[class*="colorBrand"] {
+    background: rgba(0, 0, 0, 0.5) !important;
+    backdrop-filter: blur(4px);
+    border: none !important;
+    border-radius: var(--gta-radius) !important;
+    box-shadow: none !important;
+    color: var(--gta-text) !important;
+    filter: none !important;
+}
+
+    [class*="panels_"] [class*="actionButtons"] button:hover,
+    [class*="panels_"] [class*="buttons"] button:hover,
+    [class*="panels_"] [class*="micButtonParent"] button:hover,
+    [class*="panels_"] [class*="connection_"] button:hover,
+    [class*="panels_"] button[class*="button_"]:hover,
+    [class*="panels_"] button[class*="lookFilled"]:hover,
+    [class*="panels_"] button[class*="colorBrand"]:hover {
+        background: rgba(0, 0, 0, 0.72) !important;
+    }
+
+[class*="panels_"] button svg,
+[class*="panels_"] button svg * {
+    color: var(--gta-text) !important;
+}
+
+/* ==========================================================================
+   9. IN-CALL STAGE CONTROLS (Rounded & Translucent)
+   ========================================================================== */
+[class*="bottomControls"],
+[class*="bottomControls"] *,
+[class*="centerControls"],
+[class*="centerControls"] *,
+[class*="callControls"],
+[class*="callControls"] *,
+[class*="videoControls"],
+[class*="videoControls"] * {
+    border-radius: var(--gta-call-radius) !important;
+}
+
+    [class*="callContainer"] button,
+    [class*="voiceCallWrapper"] button,
+    [class*="bottomControls"] button,
+    [class*="centerControls"] button,
+    [class*="callControls"] button,
+    [class*="videoControls"] button {
+        background: rgba(17, 11, 29, 0.55) !important;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 46, 147, 0.45) !important;
+        border-radius: var(--gta-call-radius) !important;
+        box-shadow: none !important;
+        color: var(--gta-text) !important;
+    }
+
+        [class*="callContainer"] button:hover,
+        [class*="voiceCallWrapper"] button:hover,
+        [class*="bottomControls"] button:hover,
+        [class*="centerControls"] button:hover,
+        [class*="callControls"] button:hover,
+        [class*="videoControls"] button:hover {
+            background: rgba(27, 18, 48, 0.78) !important;
+            border-color: var(--gta-pink) !important;
+        }
+
+        [class*="callContainer"] button svg,
+        [class*="callContainer"] button svg *,
+        [class*="voiceCallWrapper"] button svg,
+        [class*="voiceCallWrapper"] button svg *,
+        [class*="bottomControls"] button svg,
+        [class*="bottomControls"] button svg *,
+        [class*="centerControls"] button svg,
+        [class*="centerControls"] button svg *,
+        [class*="callControls"] button svg,
+        [class*="callControls"] button svg *,
+        [class*="videoControls"] button svg,
+        [class*="videoControls"] button svg * {
+            color: var(--gta-text) !important;
+        }
